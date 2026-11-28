@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { AppHeader } from "@/components/app-header";
 import { AppSidebar } from "@/components/app-sidebar";
@@ -6,7 +7,7 @@ export function AppShell({
 	children,
 	pathname = "#/overview",
 }: {
-	children: React.ReactNode;
+	children: ReactNode;
 	pathname?: string;
 }) {
 	return (

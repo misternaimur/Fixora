@@ -7,7 +7,7 @@ import {
 	formatChartAxisTick,
 	formatChartTooltipDate,
 	parseIsoCalendarDate,
-} from "@/components/formater";
+} from "@/lib/formater";
 import {
 	Card,
 	CardContent,

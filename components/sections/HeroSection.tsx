@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check, CheckCircle2 } from "lucide-react";
-import { cn } from "@/app/lib/utils";
-import { buttonVariants } from "@/app/components/ui/button";
-import { WorkspacePreview } from "@/app/components/shared/workspace-preview";
+import { cn } from "@/lib/utils";
+import { buttonVariants } from "@/components/ui/button";
+import { WorkspacePreview } from "@/components/shared/workspace-preview";
 
 export default function HeroSection() {
   return (
@@ -67,7 +67,7 @@ export default function HeroSection() {
             <Link
               href="/register"
               className={cn(
-                buttonVariants({ variant: "default", size: "lg" }),
+                buttonVariants({ variant: "brand", size: "lg" }),
                 "group h-11 rounded-md px-6 text-xs font-bold tracking-wider uppercase shadow-md shadow-[#ef682e]/20"
               )}
             >

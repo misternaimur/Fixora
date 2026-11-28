@@ -17,13 +17,13 @@ import {
 	User,
 	UserPlus,
 } from "lucide-react";
-import { cn } from "@/app/lib/utils";
-import { Badge } from "@/app/components/ui/badge";
-import { Button, buttonVariants } from "@/app/components/ui/button";
-import { Checkbox } from "@/app/components/ui/checkbox";
-import { Input } from "@/app/components/ui/input";
-import { Label } from "@/app/components/ui/label";
-import { PasswordInput } from "@/app/components/ui/password-input";
+import { cn } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { PasswordInput } from "@/components/ui/password-input";
 import {
 	getPasswordStrength,
 	passwordChecks,
@@ -158,7 +158,7 @@ export function RegisterForm() {
 								autoComplete="name"
 								placeholder="Enter your full name"
 								hasError={!!errors.fullName}
-								className="pl-10"
+								className="h-11 rounded-lg border-[#E7E5E4] bg-white pr-3.5 pl-10 text-sm text-[#141414] placeholder:text-neutral-400 focus-visible:border-[#D97706] focus-visible:ring-2 focus-visible:ring-[#D97706]/15"
 								{...register("fullName")}
 							/>
 						</div>
@@ -184,7 +184,7 @@ export function RegisterForm() {
 								autoComplete="email"
 								placeholder="Enter your work email"
 								hasError={!!errors.email}
-								className="pl-10"
+								className="h-11 rounded-lg border-[#E7E5E4] bg-white pr-3.5 pl-10 text-sm text-[#141414] placeholder:text-neutral-400 focus-visible:border-[#D97706] focus-visible:ring-2 focus-visible:ring-[#D97706]/15"
 								{...register("email")}
 							/>
 						</div>
@@ -215,7 +215,7 @@ export function RegisterForm() {
 								autoComplete="tel"
 								placeholder="Enter your phone number"
 								hasError={!!errors.phone}
-								className="pl-10"
+								className="h-11 rounded-lg border-[#E7E5E4] bg-white pr-3.5 pl-10 text-sm text-[#141414] placeholder:text-neutral-400 focus-visible:border-[#D97706] focus-visible:ring-2 focus-visible:ring-[#D97706]/15"
 								{...register("phone")}
 							/>
 						</div>

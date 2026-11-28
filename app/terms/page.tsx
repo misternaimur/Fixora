@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Header } from "@/app/components/shared/header";
-import { Footer } from "@/app/components/shared/Footer";
+import { Header } from "@/components/shared/header";
+import { Footer } from "@/components/shared/Footer";
 
 export const metadata: Metadata = {
 	title: "Terms & Conditions — Fixora",

@@ -1,6 +1,8 @@
-import { cn } from "../../lib/utils";
+"use client";
+
 import React from "react";
 import { createPortal } from "react-dom";
+import { cn } from "@/lib/utils";
 
 function Portal({ className, ...props }: React.ComponentProps<"div">) {
 	const mounted = React.useSyncExternalStore(
@@ -10,7 +12,6 @@ function Portal({ className, ...props }: React.ComponentProps<"div">) {
 	);
 
 	React.useEffect(() => {
-
 		const originalStyle = window.getComputedStyle(document.body).overflow;
 		const scrollbarWidth =
 			window.innerWidth - document.documentElement.clientWidth;

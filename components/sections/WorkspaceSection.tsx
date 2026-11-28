@@ -1,5 +1,5 @@
 import { Check } from "lucide-react";
-import { WorkspacePreview } from "@/app/components/shared/workspace-preview";
+import { WorkspacePreview } from "@/components/shared/workspace-preview";
 
 const checklistItems = [
   "Project clarity from day one",

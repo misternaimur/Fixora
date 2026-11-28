@@ -1,4 +1,4 @@
-import { LogoIcon } from "@/components/logo";
+import { Logo } from "@/components/shared/logo";
 import { Button } from "@/components/ui/button";
 import {
 	Sidebar,
@@ -19,7 +19,14 @@ export function AppSidebar({ pathname }: { pathname?: string }) {
 	return (
 		<Sidebar collapsible="icon" variant="inset">
 			<SidebarHeader className="h-14 justify-center">
-				<SidebarMenuButton render={<a href="#link" />}><LogoIcon /><span className="font-medium">Efferd</span></SidebarMenuButton>
+				<SidebarMenuButton
+					render={<a aria-label="Fixora dashboard" href="/dashboard" />}
+				>
+					<Logo
+						iconClassName="size-6"
+						textClassName="text-sm group-data-[collapsible=icon]:hidden"
+					/>
+				</SidebarMenuButton>
 			</SidebarHeader>
 			<SidebarContent>
 				<SidebarGroup>

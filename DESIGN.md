@@ -32,9 +32,9 @@ Fixora is built for people who manage real construction sites, budgets, material
   - *Build on schedule. Spend on budget.* (`login/page.tsx`, `register/page.tsx`)
 
 ### Brand Mark & Wordmark
-- **Primary Icon Mark:** `public/Fixora.svg` and `LogoIcon` (`app/components/shared/logo.tsx`)
+- **Primary Icon Mark:** `public/Fixora.svg` and `LogoIcon` (`components/shared/logo.tsx`)
   - Geometry: `100×100` rounded architectural square (`rx=16` equivalent arc corners) in `#FF6B00`, featuring an upper horizontal bar cutout and a lower curved arch cutout forming a structural **F** silhouette.
-- **Wordmark Lockup:** `Logo` (`app/components/shared/logo.tsx`)
+- **Wordmark Lockup:** `Logo` (`components/shared/logo.tsx`)
   - Pairs `LogoIcon` (`size-7` in navigation/footer, `size-8` on auth hero panels, `size-5` inside compact mockup sidebars) with `"Fixora"` in `Space Grotesk` (`font-heading font-bold tracking-[-0.03em] leading-none`).
   - Text adapts to surface contrast: `#141414` on light stone/white surfaces, `#FFFFFF` on dark `#141414` / `#121315` panels.
 - **Usage Rules:**
@@ -73,7 +73,7 @@ The Homepage (`app/page.tsx`) is the canonical reference for Fixora's visual lan
 
 | Token | Hex | Source in Codebase | Role & Purpose |
 | :--- | :--- | :--- | :--- |
-| `--color-brand-mark` | `#FF6B00` | `public/Fixora.svg`, `logo.tsx` | Official Fixora geometric icon fill. |
+| `--color-brand-mark` | `#FF6B00` | `public/Fixora.svg`, `components/shared/logo.tsx` | Official Fixora geometric icon fill. |
 | `--color-primary` | `#E86A17` | `HeroSection`, `FeaturesSection`, `ToolkitSection`, `WorkspaceSection`, `HowItWorksSection`, `header.tsx` | Primary brand accent, dark-surface eyebrows, active sidebar/nav state, progress bars, KPI sparklines. |
 | `--color-primary-hover` | `#D45E12` | `HeroSection.tsx` | Hover state for `#E86A17` primary CTA buttons. |
 | `--color-primary-cta` | `#EF682E` | `button.tsx` (`default`), `CtaSection.tsx` | Primary button surface paired with `#141414` ink and full-bleed CTA banner background. |
@@ -239,7 +239,7 @@ Fixora prefers **crisp `1px` structural borders** over heavy shadows.
 
 | Element | Class | Value | Reference |
 | :--- | :--- | :--- | :--- |
-| **Brand Mark Outer Corner** | `rx=16` in `100×100` SVG | `16%` | `Fixora.svg`, `logo.tsx` |
+| **Brand Mark Outer Corner** | `rx=16` in `100×100` SVG | `16%` | `Fixora.svg`, `components/shared/logo.tsx` |
 | **Inputs & Standard Buttons** | `rounded-md` / `rounded-lg` | `6px` / `8px` | `button.tsx` (`rounded-md`), `input.tsx` (`rounded-lg`) |
 | **Icon Boxes & Step Badges** | `rounded-md` / `rounded-lg` | `6px` / `8px` | `FeaturesSection` (`rounded-lg`), `HowItWorks` (`rounded-md`) |
 | **Feature, Toolkit & Form Cards** | `rounded-xl` | `12px` | `FeaturesSection`, `ToolkitSection`, `RegisterForm`, Browser Mockups |

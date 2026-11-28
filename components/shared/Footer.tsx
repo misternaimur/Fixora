@@ -2,13 +2,13 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { cn } from "@/app/lib/utils";
+import { cn } from "@/lib/utils";
 import { motion, useReducedMotion } from "motion/react";
-import { FacebookIcon } from "@/app/components/icons/facebook-icon";
-import { InstagramIcon } from "@/app/components/icons/instagram-icon";
-import { LinkedinIcon } from "@/app/components/icons/linkedin-icon";
-import { YoutubeIcon } from "@/app/components/icons/youtube-icon";
-import { Logo } from "@/app/components/shared/logo";
+import { FacebookIcon } from "@/components/icons/facebook-icon";
+import { InstagramIcon } from "@/components/icons/instagram-icon";
+import { LinkedinIcon } from "@/components/icons/linkedin-icon";
+import { YoutubeIcon } from "@/components/icons/youtube-icon";
+import { Logo } from "@/components/shared/logo";
 
 type FooterLink = {
 	title: string;

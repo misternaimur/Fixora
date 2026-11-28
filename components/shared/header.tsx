@@ -1,15 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { cn } from "@/app/lib/utils";
-import { Logo } from "@/app/components/shared/logo";
+import { cn } from "@/lib/utils";
+import { Logo } from "@/components/shared/logo";
 import {
 	scrollToHash,
 	useActiveSection,
 	useScroll,
-} from "@/app/components/hooks/use-scroll";
-import { buttonVariants } from "@/app/components/ui/button";
-import { MobileNav } from "@/app/components/shared/mobile-nav";
+} from "@/components/hooks/use-scroll";
+import { buttonVariants } from "@/components/ui/button";
+import { MobileNav } from "@/components/shared/mobile-nav";
 
 export const navLinks = [
 	{

@@ -9,9 +9,9 @@ import {
 	Package,
 	Plus,
 } from "lucide-react";
-import { cn } from "@/app/lib/utils";
-import { Logo } from "@/app/components/shared/logo";
-import { Badge, type BadgeVariant } from "@/app/components/ui/badge";
+import { cn } from "@/lib/utils";
+import { Logo } from "@/components/shared/logo";
+import { Badge, type BadgeVariant } from "@/components/ui/badge";
 
 const sidebarItems = [
 	{ label: "Overview", icon: LayoutGrid, active: true },

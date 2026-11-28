@@ -2,10 +2,10 @@
 
 import React, { useEffect } from "react";
 import Link from "next/link";
-import { cn } from "@/app/lib/utils";
-import { Button, buttonVariants } from "@/app/components/ui/button";
-import { Portal, PortalBackdrop } from "@/app/components/ui/portal";
-import { scrollToHash } from "@/app/components/hooks/use-scroll";
+import { cn } from "@/lib/utils";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Portal, PortalBackdrop } from "@/components/ui/portal";
+import { scrollToHash } from "@/components/hooks/use-scroll";
 import { XIcon, MenuIcon } from "lucide-react";
 
 export interface MobileNavLink {
@@ -82,14 +82,20 @@ export function MobileNav({ links }: { links: readonly MobileNavLink[] }) {
 							<Link
 								href="/login"
 								onClick={() => setOpen(false)}
-								className={cn(buttonVariants({ variant: "outline" }), "w-full")}
+								className={cn(
+									buttonVariants({ variant: "outline" }),
+									"h-10 w-full rounded-md border-[#141414]/20 text-xs font-semibold tracking-[0.12em] text-[#141414] uppercase"
+								)}
 							>
 								Sign In
 							</Link>
 							<Link
 								href="/register"
 								onClick={() => setOpen(false)}
-								className={cn(buttonVariants(), "w-full")}
+								className={cn(
+									buttonVariants({ variant: "brand" }),
+									"h-10 w-full rounded-md text-xs tracking-[0.12em] uppercase"
+								)}
 							>
 								Get Started
 							</Link>

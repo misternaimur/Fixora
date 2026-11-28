@@ -1,11 +1,11 @@
-import { Header } from "./components/shared/header";
-import { Footer } from "./components/shared/Footer";
-import HeroSection from "./components/sections/HeroSection";
-import FeaturesSection from "./components/sections/FeaturesSection";
-import ToolkitSection from "./components/sections/ToolkitSection";
-import WorkspaceSection from "./components/sections/WorkspaceSection";
-import HowItWorksSection from "./components/sections/HowItWorksSection";
-import CtaSection from "./components/sections/CtaSection";
+import { Header } from "../components/shared/header";
+import { Footer } from "../components/shared/Footer";
+import HeroSection from "../components/sections/HeroSection";
+import FeaturesSection from "../components/sections/FeaturesSection";
+import ToolkitSection from "../components/sections/ToolkitSection";
+import WorkspaceSection from "../components/sections/WorkspaceSection";
+import HowItWorksSection from "../components/sections/HowItWorksSection";
+import CtaSection from "../components/sections/CtaSection";
 
 export default function Home() {
   return (

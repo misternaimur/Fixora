@@ -10,14 +10,14 @@ import {
 	Mail,
 	ShieldCheck,
 } from "lucide-react";
-import { cn } from "@/app/lib/utils";
+import { cn } from "@/lib/utils";
 import { roleMeta, type UserRole } from "@/app/config/dashboard";
-import { Badge, type BadgeVariant } from "@/app/components/ui/badge";
-import { Button } from "@/app/components/ui/button";
-import { Checkbox } from "@/app/components/ui/checkbox";
-import { Input } from "@/app/components/ui/input";
-import { Label } from "@/app/components/ui/label";
-import { PasswordInput } from "@/app/components/ui/password-input";
+import { Badge, type BadgeVariant } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { PasswordInput } from "@/components/ui/password-input";
 
 const demoAccounts: {
 	role: UserRole;
@@ -128,7 +128,7 @@ export function LoginForm() {
 								if (statusMessage) setStatusMessage(null);
 							}}
 							placeholder="Enter your work email..."
-							className="pl-10"
+							className="h-11 rounded-lg border-[#E7E5E4] bg-white pr-3.5 pl-10 text-sm text-[#141414] placeholder:text-neutral-400 focus-visible:border-[#D97706] focus-visible:ring-2 focus-visible:ring-[#D97706]/15"
 						/>
 					</div>
 				</div>

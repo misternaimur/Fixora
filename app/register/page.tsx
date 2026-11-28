@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { FolderKanban, ShieldCheck, Users, Wallet } from "lucide-react";
-import { Logo } from "@/app/components/shared/logo";
+import { Logo } from "@/components/shared/logo";
 import { RegisterForm } from "./register-form";
 
 export const metadata: Metadata = {

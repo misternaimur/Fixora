@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import { Eye, EyeOff, Lock } from "lucide-react";
-import { cn } from "@/app/lib/utils";
-import { Input, type InputProps } from "@/app/components/ui/input";
+import { cn } from "@/lib/utils";
+import { Input, type InputProps } from "@/components/ui/input";
 
 export interface PasswordInputProps extends Omit<InputProps, "type"> {
 	showLabel?: string;
@@ -31,7 +31,10 @@ const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputProps>(
 				<Input
 					ref={ref}
 					type={visible ? "text" : "password"}
-					className={cn("pr-11 pl-10", className)}
+					className={cn(
+						"h-11 rounded-lg border-[#E7E5E4] bg-white pr-11 pl-10 text-sm text-[#141414] placeholder:text-neutral-400 focus-visible:border-[#D97706] focus-visible:ring-2 focus-visible:ring-[#D97706]/15",
+						className
+					)}
 					{...props}
 				/>
 				<button

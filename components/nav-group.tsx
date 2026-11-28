@@ -26,25 +26,52 @@ export function NavGroup({
 			{label && <SidebarGroupLabel>{label}</SidebarGroupLabel>}
 			<SidebarMenu>
 				{items.map((item) => (
-					<Collapsible className="group/collapsible" defaultOpen={
-                    							item.path === pathname ||
-                    							item.subItems?.some((subItem) => subItem.path === pathname)
-                    						} key={item.title} render={<SidebarMenuItem />}>{item.subItems?.length ? (
-                    								<>
-                    									<CollapsibleTrigger render={<SidebarMenuButton isActive={item.path === pathname} />}>{item.icon}<span>{item.title}</span><ChevronRightIcon className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" /></CollapsibleTrigger>
-                    									<CollapsibleContent>
-                    										<SidebarMenuSub>
-                    											{item.subItems?.map((subItem) => (
-                    												<SidebarMenuSubItem key={subItem.title}>
-                    													<SidebarMenuSubButton isActive={subItem.path === pathname} render={<a href={subItem.path} />}>{subItem.icon}<span>{subItem.title}</span></SidebarMenuSubButton>
-                    												</SidebarMenuSubItem>
-                    											))}
-                    										</SidebarMenuSub>
-                    									</CollapsibleContent>
-                    								</>
-                    							) : (
-                    								<SidebarMenuButton isActive={item.path === pathname} render={<a href={item.path} />}>{item.icon}<span>{item.title}</span></SidebarMenuButton>
-                    							)}</Collapsible>
+					<Collapsible
+						className="group/collapsible"
+						defaultOpen={
+							item.path === pathname ||
+							item.subItems?.some((subItem) => subItem.path === pathname)
+						}
+						key={item.title}
+						render={<SidebarMenuItem />}
+					>
+						{item.subItems?.length ? (
+							<>
+								<CollapsibleTrigger
+									render={
+										<SidebarMenuButton isActive={item.path === pathname} />
+									}
+								>
+									{item.icon}
+									<span>{item.title}</span>
+									<ChevronRightIcon className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+								</CollapsibleTrigger>
+								<CollapsibleContent>
+									<SidebarMenuSub>
+										{item.subItems.map((subItem) => (
+											<SidebarMenuSubItem key={subItem.title}>
+												<SidebarMenuSubButton
+													render={<a href={subItem.path} />}
+													isActive={subItem.path === pathname}
+												>
+													{subItem.icon}
+													<span>{subItem.title}</span>
+												</SidebarMenuSubButton>
+											</SidebarMenuSubItem>
+										))}
+									</SidebarMenuSub>
+								</CollapsibleContent>
+							</>
+						) : (
+							<SidebarMenuButton
+								render={<a href={item.path} />}
+								isActive={item.path === pathname}
+							>
+								{item.icon}
+								<span>{item.title}</span>
+							</SidebarMenuButton>
+						)}
+					</Collapsible>
 				))}
 			</SidebarMenu>
 		</SidebarGroup>
