@@ -1,10 +1,31 @@
 import type { ReactNode } from "react";
-import { LayoutGridIcon, ListChecksIcon, BarChart3Icon, MessageSquareTextIcon, UsersIcon, PlugIcon, SettingsIcon, Settings2Icon, HelpCircleIcon, ActivityIcon } from "lucide-react";
+import {
+	LayoutGridIcon,
+	Building2Icon,
+	KanbanSquareIcon,
+	HardHatIcon,
+	PackageIcon,
+	WalletIcon,
+	BriefcaseIcon,
+	BarChart3Icon,
+	UsersIcon,
+	SettingsIcon,
+	HelpCircleIcon,
+	ActivityIcon,
+} from "lucide-react";
+
+export type UserRole =
+	| "admin"
+	| "project_manager"
+	| "site_engineer"
+	| "finance_manager"
+	| "contractor";
 
 export type SidebarNavItem = {
 	title: string;
 	path?: string;
 	icon?: ReactNode;
+	roles?: UserRole[];
 	subItems?: SidebarNavItem[];
 };
 
@@ -19,75 +40,177 @@ export const navGroups: SidebarNavGroup[] = [
 			{
 				title: "Overview",
 				path: "/dashboard",
-				icon: ( <LayoutGridIcon/> ),
+				icon: <LayoutGridIcon />,
+				roles: [
+					"admin",
+					"project_manager",
+					"site_engineer",
+					"finance_manager",
+					"contractor",
+				],
 			},
 		],
 	},
 	{
-		label: "Today",
+		label: "Project Operations",
 		items: [
 			{
-				title: "Queue",
-				path: "#/queue",
-				icon: ( <ListChecksIcon/> ),
-			},
-			{
-				title: "Team insights",
-				path: "#/team-insights",
-				icon: ( <BarChart3Icon /> ),
-			},
-		],
-	},
-	{
-		label: "Inbox",
-		items: [
-			{
-				title: "Conversations",
-				icon: (
-					<MessageSquareTextIcon
-					/>
-				),
+				title: "Projects",
+				path: "/dashboard/projects",
+				icon: <Building2Icon />,
+				roles: [
+					"admin",
+					"project_manager",
+					"site_engineer",
+					"finance_manager",
+					"contractor",
+				],
 				subItems: [
-					{ title: "Unassigned", path: "#/inbox/unassigned" },
-					{ title: "Assigned to me", path: "#/inbox/assigned" },
-					{ title: "Recently closed", path: "#/inbox/closed" },
+					{
+						title: "All Projects",
+						path: "/dashboard/projects",
+						roles: [
+							"admin",
+							"project_manager",
+							"site_engineer",
+							"finance_manager",
+							"contractor",
+						],
+					},
+					{
+						title: "Create Project",
+						path: "/dashboard/projects/create",
+						roles: ["admin", "project_manager"],
+					},
+					{
+						title: "Project Timeline",
+						path: "/dashboard/projects/timeline",
+						roles: ["admin", "project_manager", "site_engineer"],
+					},
 				],
 			},
 			{
-				title: "Customers",
-				path: "#/customers",
-				icon: (
-					<UsersIcon
-					/>
-				),
+				title: "Tasks & Board",
+				path: "/dashboard/tasks",
+				icon: <KanbanSquareIcon />,
+				roles: ["admin", "project_manager", "site_engineer", "contractor"],
+				subItems: [
+					{
+						title: "Task List",
+						path: "/dashboard/tasks",
+						roles: ["admin", "project_manager", "site_engineer", "contractor"],
+					},
+					{
+						title: "Kanban Board",
+						path: "/dashboard/tasks/kanban",
+						roles: ["admin", "project_manager", "site_engineer", "contractor"],
+					},
+				],
 			},
 			{
-				title: "Channels",
-				path: "#/channels",
-				icon: ( <PlugIcon /> ), 
+				title: "Site Progress",
+				path: "/dashboard/site-reports",
+				icon: <HardHatIcon />,
+				roles: ["admin", "project_manager", "site_engineer", "contractor"],
 			},
 		],
 	},
 	{
-		label: "Organization",
+		label: "Resources & Finance",
 		items: [
 			{
-				title: "Workspace",
-				icon: (
-					<SettingsIcon />
-				),
+				title: "Materials & Stock",
+				path: "/dashboard/materials",
+				icon: <PackageIcon />,
+				roles: ["admin", "project_manager", "site_engineer", "contractor"],
 				subItems: [
-					{ title: "Branding", path: "#/workspace/branding" },
-					{ title: "Team & roles", path: "#/workspace/team" },
-					{ title: "API keys", path: "#/workspace/api-keys" },
-					{ title: "Webhooks", path: "#/workspace/webhooks" },
-					{ title: "Billing", path: "#/workspace/billing" },
+					{
+						title: "Inventory Stock",
+						path: "/dashboard/materials",
+						roles: ["admin", "project_manager", "site_engineer", "contractor"],
+					},
+					{
+						title: "Material Requests",
+						path: "/dashboard/materials/requests",
+						roles: ["admin", "project_manager", "site_engineer", "contractor"],
+					},
+					{
+						title: "Usage Logs",
+						path: "/dashboard/materials/usage",
+						roles: ["admin", "project_manager", "site_engineer"],
+					},
 				],
+			},
+			{
+				title: "Budget & Expenses",
+				path: "/dashboard/finances/budgets",
+				icon: <WalletIcon />,
+				roles: ["admin", "project_manager", "finance_manager"],
+				subItems: [
+					{
+						title: "Project Budgets",
+						path: "/dashboard/finances/budgets",
+						roles: ["admin", "project_manager", "finance_manager"],
+					},
+					{
+						title: "Expense Records",
+						path: "/dashboard/finances/expenses",
+						roles: ["admin", "project_manager", "finance_manager"],
+					},
+				],
+			},
+			{
+				title: "Contractors",
+				path: "/dashboard/contractors",
+				icon: <BriefcaseIcon />,
+				roles: ["admin", "project_manager"],
+			},
+		],
+	},
+	{
+		label: "Intelligence & Admin",
+		items: [
+			{
+				title: "Reports & Analytics",
+				path: "/dashboard/analytics",
+				icon: <BarChart3Icon />,
+				roles: ["admin", "project_manager", "finance_manager"],
+			},
+			{
+				title: "User Management",
+				path: "/dashboard/users",
+				icon: <UsersIcon />,
+				roles: ["admin"],
 			},
 			{
 				title: "Settings",
-				path: "#/settings",
-				icon: ( <Settings2Icon /> ),
+				path: "/dashboard/settings/profile",
+				icon: <SettingsIcon />,
+				roles: [
+					"admin",
+					"project_manager",
+					"site_engineer",
+					"finance_manager",
+					"contractor",
+				],
+				subItems: [
+					{
+						title: "Profile Settings",
+						path: "/dashboard/settings/profile",
+						roles: [
+							"admin",
+							"project_manager",
+							"site_engineer",
+							"finance_manager",
+							"contractor",
+						],
+					},
+					{
+						title: "Company & System",
+						path: "/dashboard/settings/company",
+						roles: ["admin"],
+					},
+				],
 			},
 		],
 	},
@@ -95,16 +218,46 @@ export const navGroups: SidebarNavGroup[] = [
 
 export const footerNavLinks: SidebarNavItem[] = [
 	{
-		title: "Help Center",
-		path: "#/help",
-		icon: ( <HelpCircleIcon />	),
+		title: "Help & Docs",
+		path: "/dashboard/help",
+		icon: <HelpCircleIcon />,
+		roles: [
+			"admin",
+			"project_manager",
+			"site_engineer",
+			"finance_manager",
+			"contractor",
+		],
 	},
 	{
-		title: "System status",
-		path: "#/status",
-		icon: ( <ActivityIcon /> ),
+		title: "Activity Logs",
+		path: "/dashboard/activity-logs",
+		icon: <ActivityIcon />,
+		roles: ["admin", "project_manager"],
 	},
 ];
+
+export function getNavGroupsByRole(role: UserRole): SidebarNavGroup[] {
+	return navGroups
+		.map((group) => ({
+			...group,
+			items: group.items
+				.filter((item) => !item.roles || item.roles.includes(role))
+				.map((item) => ({
+					...item,
+					subItems: item.subItems?.filter(
+						(sub) => !sub.roles || sub.roles.includes(role)
+					),
+				})),
+		}))
+		.filter((group) => group.items.length > 0);
+}
+
+export function getFooterLinksByRole(role: UserRole): SidebarNavItem[] {
+	return footerNavLinks.filter(
+		(item) => !item.roles || item.roles.includes(role)
+	);
+}
 
 export const navLinks: SidebarNavItem[] = [
 	...navGroups.flatMap((group) =>

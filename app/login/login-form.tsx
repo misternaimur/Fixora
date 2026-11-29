@@ -30,18 +30,23 @@ const demoAccounts: {
 		badgeVariant: "brand",
 	},
 	{
-		role: "manager",
-		email: "manager@fixora.com",
+		role: "project_manager",
+		email: "pm@fixora.com",
 		badgeVariant: "success",
+	},
+	{
+		role: "site_engineer",
+		email: "engineer@fixora.com",
+		badgeVariant: "warning",
+	},
+	{
+		role: "finance_manager",
+		email: "finance@fixora.com",
+		badgeVariant: "info",
 	},
 	{
 		role: "contractor",
 		email: "contractor@fixora.com",
-		badgeVariant: "info",
-	},
-	{
-		role: "client",
-		email: "client@fixora.com",
 		badgeVariant: "neutral",
 	},
 ];
@@ -155,7 +160,7 @@ export function LoginForm() {
 						<Checkbox
 							id="login-remember"
 							checked={rememberMe}
-							onCheckedChange={setRememberMe}
+							onCheckedChange={(checked) => setRememberMe(checked === true)}
 						/>
 						<label
 							htmlFor="login-remember"
@@ -248,7 +253,7 @@ export function LoginForm() {
 				>
 					<span className="inline-flex items-center gap-2.5 text-xs font-semibold text-[#141414]">
 						<ShieldCheck className="size-4 text-[#B45309]" />
-						<span>Try Demo Accounts</span>
+						<span>Try Demo Accounts (All 5 Roles)</span>
 					</span>
 					<ChevronDown
 						className={cn(
