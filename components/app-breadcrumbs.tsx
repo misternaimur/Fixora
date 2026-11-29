@@ -1,10 +1,5 @@
 import type { ReactNode } from "react";
-import {
-	Breadcrumb,
-	BreadcrumbItem,
-	BreadcrumbList,
-	BreadcrumbPage,
-} from "@/components/ui/breadcrumb";
+import { Breadcrumb, BreadcrumbItem,BreadcrumbList, BreadcrumbPage, } from "@/components/ui/breadcrumb";
 
 /** Current page segment shown in the header — pass a nav item or `{ title, icon? }`. */
 export type AppBreadcrumbPage = {

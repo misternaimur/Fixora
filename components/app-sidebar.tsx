@@ -14,20 +14,17 @@ import { NavGroup } from "@/components/nav-group";
 import { footerNavLinks, navGroups } from "@/components/app-shared";
 import { LatestChange } from "@/components/latest-change";
 import { PlusIcon, SearchIcon } from "lucide-react";
+import Link from "next/link";
 
 export function AppSidebar({ pathname }: { pathname?: string }) {
 	return (
 		<Sidebar collapsible="icon" variant="inset">
 			<SidebarHeader className="h-14 justify-center">
-				<SidebarMenuButton
-					render={<a aria-label="Fixora dashboard" href="/dashboard" />}
-				>
-					<Logo
-						iconClassName="size-6"
-						textClassName="text-sm group-data-[collapsible=icon]:hidden"
-					/>
+				<SidebarMenuButton render={<Link aria-label="Fixora dashboard" href="/dashboard" />} >
+					<Logo iconClassName="size-6" textClassName="text-sm group-data-[collapsible=icon]:hidden" />
 				</SidebarMenuButton>
 			</SidebarHeader>
+
 			<SidebarContent>
 				<SidebarGroup>
 					<SidebarMenuItem className="flex items-center gap-2">
@@ -35,18 +32,15 @@ export function AppSidebar({ pathname }: { pathname?: string }) {
 							className="min-w-8 bg-primary text-primary-foreground duration-200 ease-linear hover:bg-primary/90 hover:text-primary-foreground active:bg-primary/90 active:text-primary-foreground"
 							tooltip="Quick Create"
 						>
-							<PlusIcon
-							/>
+							<PlusIcon/>
 							<span>New Conversation</span>
 						</SidebarMenuButton>
 						<Button
 							aria-label="Search conversations"
 							className="size-8 group-data-[collapsible=icon]:opacity-0"
 							size="icon"
-							variant="outline"
-						>
-							<SearchIcon
-							/>
+							variant="outline">
+							<SearchIcon />
 							<span className="sr-only">Search conversations</span>
 						</Button>
 					</SidebarMenuItem>

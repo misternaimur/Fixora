@@ -18,11 +18,8 @@ export const navGroups: SidebarNavGroup[] = [
 		items: [
 			{
 				title: "Overview",
-				path: "#/overview",
-				icon: (
-					<LayoutGridIcon
-					/>
-				),
+				path: "/dashboard",
+				icon: ( <LayoutGridIcon/> ),
 			},
 		],
 	},
@@ -32,18 +29,12 @@ export const navGroups: SidebarNavGroup[] = [
 			{
 				title: "Queue",
 				path: "#/queue",
-				icon: (
-					<ListChecksIcon
-					/>
-				),
+				icon: ( <ListChecksIcon/> ),
 			},
 			{
 				title: "Team insights",
 				path: "#/team-insights",
-				icon: (
-					<BarChart3Icon
-					/>
-				),
+				icon: ( <BarChart3Icon /> ),
 			},
 		],
 	},
@@ -73,10 +64,7 @@ export const navGroups: SidebarNavGroup[] = [
 			{
 				title: "Channels",
 				path: "#/channels",
-				icon: (
-					<PlugIcon
-					/>
-				),
+				icon: ( <PlugIcon /> ), 
 			},
 		],
 	},
@@ -86,8 +74,7 @@ export const navGroups: SidebarNavGroup[] = [
 			{
 				title: "Workspace",
 				icon: (
-					<SettingsIcon
-					/>
+					<SettingsIcon />
 				),
 				subItems: [
 					{ title: "Branding", path: "#/workspace/branding" },
@@ -100,10 +87,7 @@ export const navGroups: SidebarNavGroup[] = [
 			{
 				title: "Settings",
 				path: "#/settings",
-				icon: (
-					<Settings2Icon
-					/>
-				),
+				icon: ( <Settings2Icon /> ),
 			},
 		],
 	},
@@ -113,18 +97,12 @@ export const footerNavLinks: SidebarNavItem[] = [
 	{
 		title: "Help Center",
 		path: "#/help",
-		icon: (
-			<HelpCircleIcon
-			/>
-		),
+		icon: ( <HelpCircleIcon />	),
 	},
 	{
 		title: "System status",
 		path: "#/status",
-		icon: (
-			<ActivityIcon
-			/>
-		),
+		icon: ( <ActivityIcon /> ),
 	},
 ];
 
