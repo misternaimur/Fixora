@@ -12,7 +12,7 @@ const features = [
   {
     title: "Smarter budget management",
     description:
-      "Know where costs stand before they become surprises.",
+      "hello .",
     icon: Wallet,
     iconBoxClass: "bg-[#dfe8e0] text-[#5e7d63]",
   },
